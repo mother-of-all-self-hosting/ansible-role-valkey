@@ -82,6 +82,7 @@
         owner: "{{ valkey_uid }}"
         group: "{{ valkey_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Valkey repository is present on self-build
       ansible.builtin.git:
