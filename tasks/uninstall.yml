@@ -75,6 +75,7 @@
               {{ valkey_container_network }}
           register: valkey_network_deletion_result
           changed_when: valkey_container_network in valkey_network_deletion_result.stdout
+          failed_when: valkey_network_deletion_result.rc != 0 and 'not found' not in valkey_network_deletion_result.stderr
 
 - name: Check existence of Valkey local data path
   ansible.builtin.stat:
